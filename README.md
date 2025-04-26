@@ -8,10 +8,11 @@ The current logs are of one of these types:
 |file|`apm.json`|`request.json`|`application.json`|
 
 ***Notes***
-1. The parser ignores a log entry in case it is corrupted or incomplete
-2. Output files are created even if no entry exists for that type
-3. **Part I.pdf** contains the solutions for the first question along with the class diagram
-4. **LogParser** is the solution for the second question - Java code and JUnit unit tests
+1. To run the program, use the command `./LogParser.sh --file <filename.txt>` from the LogParser root directory (might have to run `chmod +x LogParser.sh` once to give it permission to run)
+2. The parser ignores a log entry in case it is corrupted or incomplete
+3. Output files are created even if no entry exists for that type
+4. **Part I.pdf** contains the solutions for the first question along with the class diagram
+5. **LogParser** is the solution for the second question - Java code and JUnit unit tests
 
 
 ***
