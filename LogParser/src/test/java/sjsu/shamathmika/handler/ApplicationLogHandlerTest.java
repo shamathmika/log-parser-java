@@ -7,6 +7,7 @@ import sjsu.shamathmika.core.LogHandler;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class ApplicationLogHandlerTest {
@@ -39,12 +40,22 @@ public class ApplicationLogHandlerTest {
 	}
 	
 	@Test
-	public void testInvalidApplicationLogOtherKeysMissingHandled() {
+	public void testValidApplicationLogOtherKeysMissingHandled() {
 		String log = "level=INFO";
 		LogHandler handler = new ApplicationLogHandler();
 		handler.setNext(new DefaultLogHandler());
 		
 		handler.handle(log);
 		assertTrue(output.toString().contains("ApplicationLogHandler handled"));
+	}
+	
+	@Test
+	public void testInvalidApplicationLogWithNullNextHandler() {
+		String logEntry = "timestamp=2024-02-24T16:22:20Z message=\"Scheduled maintenance starting\" host=webserver1";
+		LogHandler handler = new ApplicationLogHandler();
+		handler.setNext(null);
+		
+		handler.handle(logEntry);
+		assertFalse(output.toString().contains("Exception"));
 	}
 }

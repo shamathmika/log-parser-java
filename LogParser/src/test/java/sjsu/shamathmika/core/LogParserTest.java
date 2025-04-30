@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -25,6 +26,18 @@ public class LogParserTest {
     }
     
     @Test
+    public void testInvalidNoFileGivenHandled() {
+        LogParser.main(new String[]{"--file"});
+        assertTrue(output.toString().contains("Invalid command"));
+    }
+    
+    @Test
+    public void testInvalidArg0TypoHandled() {
+        LogParser.main(new String[]{"--fil", "log.txt"});
+        assertTrue(output.toString().contains("Invalid command"));
+    }
+    
+    @Test
     public void testInvalidFileExtensionHandled() {
         LogParser.main(new String[]{"--file", "invalidfile.csv"});
         assertTrue(output.toString().contains("Invalid file name"));
@@ -39,5 +52,12 @@ public class LogParserTest {
         assertTrue(output.toString().contains("APMLogHandler handled"));
         
         Files.delete(tempFile);
+    }
+    
+    @Test
+    public void testMissingFileHandledGracefully() {
+        String missingFile = "nonexistent.txt";
+        LogParser.main(new String[]{"--file", missingFile});
+        assertTrue(output.toString().contains("Error reading log file"));
     }
 }
