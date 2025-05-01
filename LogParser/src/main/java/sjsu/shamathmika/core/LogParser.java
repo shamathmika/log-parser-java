@@ -37,6 +37,10 @@ public class LogParser
             {
                 handlerChain.handle(logEntry);
             }
+            
+            System.out.println("Parsed all the entries. Flushing JSON to file...");
+            handlerChain.flush();
+            
         } catch (IOException e) {
             System.out.println("Error reading log file: " + e.getMessage());
         }

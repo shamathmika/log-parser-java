@@ -1,3 +1,5 @@
 #!/bin/bash
-mvn compile
-mvn exec:java -Dexec.mainClass="sjsu.shamathmika.LogParser" -Dexec.args="$@"
+
+mvn compile exec:java \
+  -Dexec.mainClass="sjsu.shamathmika.core.LogParser" \
+  -Dexec.args="$*"
