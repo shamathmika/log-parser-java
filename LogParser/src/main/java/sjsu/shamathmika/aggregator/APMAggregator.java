@@ -30,8 +30,8 @@ public class APMAggregator extends BaseLogAggregator {
 			
 			ObjectNode stats = mapper.createObjectNode();
 			JsonUtil.putCleanDouble(stats, "minimum", sortedValues.get(0));
-			JsonUtil.putCleanDouble(stats, "median", MathUtil.median(sortedValues));
-			JsonUtil.putCleanDouble(stats, "average", MathUtil.average(values));
+			stats.put("median", MathUtil.median(sortedValues));
+			stats.put("average", MathUtil.average(values));
 			JsonUtil.putCleanDouble(stats, "max", sortedValues.get(sortedValues.size() - 1));
 			
 			rootNode.set(metric, stats);

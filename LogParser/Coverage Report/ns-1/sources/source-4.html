@@ -168,12 +168,12 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;			
 <b class="fc">&nbsp;			ObjectNode responseTimeStats = mapper.createObjectNode();</b>
 <b class="fc">&nbsp;			JsonUtil.putCleanDouble(responseTimeStats, &quot;min&quot;, sortedData.get(0));</b>
-<b class="fc">&nbsp;			JsonUtil.putCleanDouble(responseTimeStats, &quot;50_percentile&quot;, MathUtil.percentile(sortedData, 50));</b>
-<b class="fc">&nbsp;			JsonUtil.putCleanDouble(responseTimeStats, &quot;90_percentile&quot;, MathUtil.percentile(sortedData, 90));</b>
-<b class="fc">&nbsp;			JsonUtil.putCleanDouble(responseTimeStats, &quot;95_percentile&quot;, MathUtil.percentile(sortedData, 95));</b>
-<b class="fc">&nbsp;			JsonUtil.putCleanDouble(responseTimeStats, &quot;99_percentile&quot;, MathUtil.percentile(sortedData, 99));</b>
+<b class="fc">&nbsp;			responseTimeStats.put(&quot;50_percentile&quot;, MathUtil.percentile(sortedData, 50));</b>
+<b class="fc">&nbsp;			responseTimeStats.put(&quot;90_percentile&quot;, MathUtil.percentile(sortedData, 90));</b>
+<b class="fc">&nbsp;			responseTimeStats.put(&quot;95_percentile&quot;, MathUtil.percentile(sortedData, 95));</b>
+<b class="fc">&nbsp;			responseTimeStats.put(&quot;99_percentile&quot;, MathUtil.percentile(sortedData, 99));</b>
 <b class="fc">&nbsp;			JsonUtil.putCleanDouble(responseTimeStats, &quot;max&quot;, sortedData.get(sortedData.size() - 1));</b>
-<b class="fc">&nbsp;			routeNode.set(&quot;response_time&quot;, responseTimeStats);</b>
+<b class="fc">&nbsp;			routeNode.set(&quot;response_times&quot;, responseTimeStats);</b>
 &nbsp;			
 <b class="fc">&nbsp;			ObjectNode statusCodes = mapper.createObjectNode();</b>
 <b class="fc">&nbsp;			statusCodes.put(&quot;2XX&quot;, routeData.responseStatusCodes.getOrDefault(&quot;2XX&quot;, 0));</b>
@@ -215,7 +215,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2025-05-05 16:05</div>
+    <div style="float:right;">generated on 2025-05-05 16:50</div>
 </div>
 </body>
 </html>

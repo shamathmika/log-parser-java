@@ -12,7 +12,7 @@ public class DefaultLogHandler implements LogHandler {
 	
 	@Override
 	public void handle (String logEntry) {
-		System.out.println("DefaultLogHandler handled unknown log type: " + logEntry);
+		System.out.println("\n**** DefaultLogHandler handled unknown log type: " + logEntry + " ****\n");
 	}
 	
 	@Override

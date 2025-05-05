@@ -37,7 +37,7 @@ public class RequestAggregatorTest {
 		assertEquals(1, status.get("4XX").asInt());
 		assertEquals(1, status.get("5XX").asInt());
 		
-		JsonNode responseTime = updateNode.get("response_time");
+		JsonNode responseTime = updateNode.get("response_times");
 		assertNotNull(responseTime);
 		assertEquals(100, responseTime.get("min").asInt());
 		assertEquals(300, responseTime.get("50_percentile").asInt());
