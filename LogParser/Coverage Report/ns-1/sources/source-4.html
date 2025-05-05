@@ -1,0 +1,221 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > RequestAggregator</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">sjsu.shamathmika.aggregator</a>
+</div>
+
+<h1>Coverage Summary for Class: RequestAggregator (sjsu.shamathmika.aggregator)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">RequestAggregator</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (4/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (14/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (33/33)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">RequestAggregator$1</td>
+  </tr>
+  <tr>
+    <td class="name">RequestAggregator$RouteData</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (5/5)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (14/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (36/36)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package sjsu.shamathmika.aggregator;
+&nbsp;
+&nbsp;import com.fasterxml.jackson.databind.ObjectMapper;
+&nbsp;import com.fasterxml.jackson.databind.node.ObjectNode;
+&nbsp;import sjsu.shamathmika.util.JsonUtil;
+&nbsp;import sjsu.shamathmika.util.MathUtil;
+&nbsp;
+&nbsp;import java.util.*;
+&nbsp;
+<b class="fc">&nbsp;public class RequestAggregator extends BaseLogAggregator {</b>
+&nbsp;	
+<b class="fc">&nbsp;	private final Map&lt;String, RouteData&gt; routeMap = new HashMap&lt;&gt;();</b>
+&nbsp;	
+&nbsp;	public void add (String route, int statusCode, double responseTime) {
+<b class="fc">&nbsp;		RouteData routeData = routeMap.computeIfAbsent(route, k -&gt; new RouteData());</b>
+<b class="fc">&nbsp;		routeData.responseTimes.add(responseTime);</b>
+&nbsp;		
+<b class="fc">&nbsp;		String statusCategory = getStatusCategory(statusCode);</b>
+<b class="fc">&nbsp;		routeData.responseStatusCodes.put(statusCategory, routeData.responseStatusCodes.getOrDefault(statusCategory, 0) + 1);</b>
+&nbsp;	}
+&nbsp;	
+&nbsp;	private String getStatusCategory (int statusCode) {
+<b class="fc">&nbsp;		if (statusCode &gt;= 200 &amp;&amp; statusCode &lt; 300) return &quot;2XX&quot;;</b>
+<b class="fc">&nbsp;		if (statusCode &gt;= 400 &amp;&amp; statusCode &lt; 500) return &quot;4XX&quot;;</b>
+<b class="fc">&nbsp;		if (statusCode &gt;= 500 &amp;&amp; statusCode &lt; 600) return &quot;5XX&quot;;</b>
+<b class="fc">&nbsp;		return &quot;other&quot;;</b>
+&nbsp;	}
+&nbsp;	
+&nbsp;	@Override
+&nbsp;	protected ObjectNode buildJson () {
+<b class="fc">&nbsp;		ObjectMapper mapper = new ObjectMapper();</b>
+<b class="fc">&nbsp;		ObjectNode rootNode = mapper.createObjectNode();</b>
+&nbsp;		
+<b class="fc">&nbsp;		for (Map.Entry&lt;String, RouteData&gt; entry : routeMap.entrySet()) {</b>
+<b class="fc">&nbsp;			String route = entry.getKey();</b>
+<b class="fc">&nbsp;			RouteData routeData = entry.getValue();</b>
+&nbsp;			
+<b class="fc">&nbsp;			List&lt;Double&gt; sortedData = new ArrayList&lt;&gt;(routeData.responseTimes);</b>
+<b class="fc">&nbsp;			Collections.sort(sortedData);</b>
+&nbsp;			
+<b class="fc">&nbsp;			ObjectNode routeNode = mapper.createObjectNode();</b>
+&nbsp;			
+<b class="fc">&nbsp;			ObjectNode responseTimeStats = mapper.createObjectNode();</b>
+<b class="fc">&nbsp;			JsonUtil.putCleanDouble(responseTimeStats, &quot;min&quot;, sortedData.get(0));</b>
+<b class="fc">&nbsp;			JsonUtil.putCleanDouble(responseTimeStats, &quot;50_percentile&quot;, MathUtil.percentile(sortedData, 50));</b>
+<b class="fc">&nbsp;			JsonUtil.putCleanDouble(responseTimeStats, &quot;90_percentile&quot;, MathUtil.percentile(sortedData, 90));</b>
+<b class="fc">&nbsp;			JsonUtil.putCleanDouble(responseTimeStats, &quot;95_percentile&quot;, MathUtil.percentile(sortedData, 95));</b>
+<b class="fc">&nbsp;			JsonUtil.putCleanDouble(responseTimeStats, &quot;99_percentile&quot;, MathUtil.percentile(sortedData, 99));</b>
+<b class="fc">&nbsp;			JsonUtil.putCleanDouble(responseTimeStats, &quot;max&quot;, sortedData.get(sortedData.size() - 1));</b>
+<b class="fc">&nbsp;			routeNode.set(&quot;response_time&quot;, responseTimeStats);</b>
+&nbsp;			
+<b class="fc">&nbsp;			ObjectNode statusCodes = mapper.createObjectNode();</b>
+<b class="fc">&nbsp;			statusCodes.put(&quot;2XX&quot;, routeData.responseStatusCodes.getOrDefault(&quot;2XX&quot;, 0));</b>
+<b class="fc">&nbsp;			statusCodes.put(&quot;4XX&quot;, routeData.responseStatusCodes.getOrDefault(&quot;4XX&quot;, 0));</b>
+<b class="fc">&nbsp;			statusCodes.put(&quot;5XX&quot;, routeData.responseStatusCodes.getOrDefault(&quot;5XX&quot;, 0));</b>
+<b class="fc">&nbsp;			routeNode.set(&quot;status_codes&quot;, statusCodes);</b>
+&nbsp;			
+<b class="fc">&nbsp;			rootNode.set(route, routeNode);</b>
+&nbsp;		}
+&nbsp;		
+<b class="fc">&nbsp;		return rootNode;</b>
+&nbsp;	}
+&nbsp;	
+<b class="fc">&nbsp;	private static class RouteData {</b>
+<b class="fc">&nbsp;		List&lt;Double&gt; responseTimes = new ArrayList&lt;&gt;();</b>
+<b class="fc">&nbsp;		Map&lt;String, Integer&gt; responseStatusCodes = new HashMap&lt;&gt;();</b>
+&nbsp;	}
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-05-05 16:05</div>
+</div>
+</body>
+</html>

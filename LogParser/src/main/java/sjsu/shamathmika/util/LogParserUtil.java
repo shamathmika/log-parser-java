@@ -6,6 +6,11 @@ public class LogParserUtil {
 		for (String part : logEntry.split(" ")) {
 			if (part.startsWith(key + "=")) {
 				String value = part.substring((key + "=").length());
+				
+				if (value.isEmpty()) {
+					return null;
+				}
+				
 				if (value.startsWith("\"") && value.endsWith("\"")) {
 					value = value.substring(1, value.length() - 1);
 				}

@@ -1,15 +1,8 @@
 package sjsu.shamathmika.util;
 
-import java.text.DecimalFormat;
 import java.util.List;
 
 public class MathUtil {
-	
-	private static final DecimalFormat cleanDoubleFormat = new DecimalFormat("0.##");
-	
-	public static String formatDouble (double value) {
-		return cleanDoubleFormat.format(value);
-	}
 	
 	public static double average (List<Double> values) {
 		return values.stream().mapToDouble(Double::doubleValue).average().orElse(0);

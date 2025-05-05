@@ -19,7 +19,6 @@ public class ApplicationLogHandler implements LogHandler {
 		if (logEntry.contains("level=")) {
 			String levelString = getValueStringFromKey(logEntry, "level");
 			if (levelString == null) {
-				// TODO: If this is considered corrupted, just need to ignore. Else, pass it down the chain to next
 				System.out.println("ApplicationLogHandler: level is null. Skipping: " + logEntry);
 				return;
 			}

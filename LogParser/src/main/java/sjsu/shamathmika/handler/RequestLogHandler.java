@@ -21,6 +21,11 @@ public class RequestLogHandler implements LogHandler {
 			String responseTimeString = getValueStringFromKey(logEntry, "response_time_ms");
 			String responseStatusString = getValueStringFromKey(logEntry, "response_status");
 			
+			if (urlString == null || responseTimeString == null || responseStatusString == null) {
+				System.out.println("RequestLogHandler: urlString or responseTimeString or responseStatusString is null. Skipping: " + logEntry);
+				return;
+			}
+			
 			try {
 				
 				double responseTimeDouble = Double.parseDouble(responseTimeString);

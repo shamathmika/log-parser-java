@@ -21,7 +21,6 @@ public class APMLogHandler implements LogHandler {
 			String valueString = getValueStringFromKey(logEntry, "value");
 			
 			if (metricString == null || valueString == null) {
-				// TODO: If this is considered corrupted, just need to ignore. Else, pass it down the chain to next
 				System.out.println("APMLogHandler: metric or value is null. Skipping: " + logEntry);
 				return;
 			}
