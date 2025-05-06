@@ -41,12 +41,12 @@ public class RequestAggregator extends BaseLogAggregator {
 			ObjectNode routeNode = mapper.createObjectNode();
 			
 			ObjectNode responseTimeStats = mapper.createObjectNode();
-			JsonUtil.putCleanDouble(responseTimeStats, "min", sortedData.get(0));
+			JsonUtil.putFormattedDouble(responseTimeStats, "min", sortedData.get(0));
 			responseTimeStats.put("50_percentile", MathUtil.percentile(sortedData, 50));
 			responseTimeStats.put("90_percentile", MathUtil.percentile(sortedData, 90));
 			responseTimeStats.put("95_percentile", MathUtil.percentile(sortedData, 95));
 			responseTimeStats.put("99_percentile", MathUtil.percentile(sortedData, 99));
-			JsonUtil.putCleanDouble(responseTimeStats, "max", sortedData.get(sortedData.size() - 1));
+			JsonUtil.putFormattedDouble(responseTimeStats, "max", sortedData.get(sortedData.size() - 1));
 			routeNode.set("response_times", responseTimeStats);
 			
 			ObjectNode statusCodes = mapper.createObjectNode();

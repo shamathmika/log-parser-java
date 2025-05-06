@@ -79,14 +79,14 @@ public class JsonUtilTest {
 	}
 	
 	@Test
-	void testPutCleanDouble () {
+	void testPutFormattedDouble () {
 		ObjectMapper mapper = new ObjectMapper();
 		ObjectNode node = mapper.createObjectNode();
 		
-		JsonUtil.putCleanDouble(node, "int", 0.0);
+		JsonUtil.putFormattedDouble(node, "int", 0.0);
 		assertEquals(0, node.get("int").asInt());
 		
-		JsonUtil.putCleanDouble(node, "double", 0.1);
+		JsonUtil.putFormattedDouble(node, "double", 0.1);
 		assertEquals(0.1, node.get("double").asDouble());
 	}
 	

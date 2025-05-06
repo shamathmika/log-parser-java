@@ -9,7 +9,7 @@ import java.io.IOException;
 
 public class JsonUtil {
 	
-	public static void putCleanDouble (ObjectNode node, String key, double value) {
+	public static void putFormattedDouble (ObjectNode node, String key, double value) {
 		if (value == Math.floor(value)) {
 			node.put(key, (int) value);
 		} else {

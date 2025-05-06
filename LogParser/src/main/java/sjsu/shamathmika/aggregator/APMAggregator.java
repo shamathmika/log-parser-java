@@ -29,10 +29,10 @@ public class APMAggregator extends BaseLogAggregator {
 			List<Double> sortedValues = values.stream().sorted().collect(Collectors.toList());
 			
 			ObjectNode stats = mapper.createObjectNode();
-			JsonUtil.putCleanDouble(stats, "minimum", sortedValues.get(0));
+			JsonUtil.putFormattedDouble(stats, "minimum", sortedValues.get(0));
 			stats.put("median", MathUtil.median(sortedValues));
 			stats.put("average", MathUtil.average(values));
-			JsonUtil.putCleanDouble(stats, "max", sortedValues.get(sortedValues.size() - 1));
+			JsonUtil.putFormattedDouble(stats, "max", sortedValues.get(sortedValues.size() - 1));
 			
 			rootNode.set(metric, stats);
 		}
