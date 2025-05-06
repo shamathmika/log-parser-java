@@ -16,7 +16,8 @@ The current logs are of one of these types:
 5. **LogParser** is the solution for the second question - Java code and JUnit unit tests
 
 # Class Diagram
-![Individual Project - Log Parser - Class Diagram](https://github.com/user-attachments/assets/751b9832-c93a-4f81-8352-a4a0bfb5d494)
+
+![Individual Project - Log Parser - Class Diagram](https://github.com/user-attachments/assets/ad8759b5-a947-4802-9076-4f3df0b00478)
 
 
 ***
