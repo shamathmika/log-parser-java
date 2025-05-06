@@ -1,3 +1,4 @@
+# About
 This is a command-line application that parses a log (`.txt`) file with each line containing a log entry of various categories. It then classifies these logs to their respective categories, performs aggregations based on the log category and saves the aggregations in `JSON` files.<br>
 The current logs are of one of these types:
 | |**APM Logs (Application Performance Metrics)**|**Application Logs**| **Request Logs**|
@@ -13,6 +14,9 @@ The current logs are of one of these types:
 3. Output files are created even if no entry exists for that type
 4. **Part I.pdf** contains the solutions for the first question along with the class diagram
 5. **LogParser** is the solution for the second question - Java code and JUnit unit tests
+
+# Class Diagram
+![Individual Project - Log Parser - Class Diagram](https://github.com/user-attachments/assets/751b9832-c93a-4f81-8352-a4a0bfb5d494)
 
 
 ***
